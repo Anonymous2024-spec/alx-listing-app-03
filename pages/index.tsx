@@ -1,7 +1,10 @@
-import React from "react";
+import Pill from "@/components/common/Pill";
 import { HERO_IMAGE, PROPERTYLISTINGSAMPLE } from "@/constants";
-import Pill from "@/components/common/Pill"; // You'll create this
-import Image from "next/image";
+
+// Booking Components
+import BookingForm from "@/components/booking/BookingForm";
+import Cancellation from "@/components/booking/CancellationPolicy";
+import OrderSummary from "@/components/booking/OrderSummary";
 
 const filters = [
   "Top Villa",
@@ -29,7 +32,8 @@ const Home = () => {
           </p>
         </div>
       </section>
-  {/* Filter Section */}
+
+      {/* Filter Section */}
       <section className="max-w-7xl mx-auto px-4 py-6">
         <h2 className="text-xl font-semibold mb-2">Filter by:</h2>
         <div className="flex flex-wrap">
@@ -38,21 +42,46 @@ const Home = () => {
           ))}
         </div>
       </section>
- {/* Listing Section */}
+
+      {/* Listing Section */}
       <section className="max-w-7xl mx-auto px-4 py-8">
         <h2 className="text-2xl font-bold mb-4">Top Properties</h2>
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {PROPERTYLISTINGSAMPLE.map((property, idx) => (
             <div key={idx}>
-              <img src={property.image} alt={property.name} className="w-full h-48 object-cover rounded-lg" />
+              <img
+                src={property.image}
+                alt={property.name}
+                className="w-full h-48 object-cover rounded-lg"
+              />
               <div className="mt-2">
                 <h3 className="text-lg font-semibold">{property.name}</h3>
-                <p className="text-sm text-gray-500">${property.price} / night</p>
+                <p className="text-sm text-gray-500">
+                  ${property.price} / night
+                </p>
                 <p className="text-sm text-yellow-500">⭐ {property.rating}</p>
               </div>
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Booking Section */}
+      <section className="max-w-7xl mx-auto px-4 py-8">
+        <h2 className="text-2xl font-bold mb-4">Book Your Stay</h2>
+        <BookingForm />
+      </section>
+
+      {/* Order Summary Section */}
+      <section className="max-w-7xl mx-auto px-4 py-8">
+        <h2 className="text-2xl font-bold mb-4">Order Summary</h2>
+        <OrderSummary />
+      </section>
+
+      {/* Cancellation Section */}
+      <section className="max-w-7xl mx-auto px-4 py-8">
+        <h2 className="text-2xl font-bold mb-4">Cancellation Policy</h2>
+        <Cancellation />
       </section>
     </div>
   );
